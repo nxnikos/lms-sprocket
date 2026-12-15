@@ -1,0 +1,134 @@
+<!--
+Copyright (c) 2019 Alex Harper
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+    (1) Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+
+    (2) Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the
+    distribution.
+
+    (3)The name of the author may not be used to
+    endorse or promote products derived from this software without
+    specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT,
+INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
+STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING
+IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+ -->
+
+[% PROCESS settings/header.html %]
+	[% title = "PLUGIN_SPROCKET" %]
+
+	<h2>[% 'PLUGIN_SPROCKET_SETTINGS_SECTION_ACCOUNT' | string %]</h2>
+
+	[% IF needsLogin; WRAPPER setting title="" desc="" %]
+		[% WRAPPER setting title="PLUGIN_SPROCKET_SETTINGS_USERNAME" desc="" %]<input type="text" class="stdedit" name="username" id="username" value="[% prefs.username %]" size="40" />[% END %]
+		[% WRAPPER setting title="PLUGIN_SPROCKET_SETTINGS_PASSWORD" desc="" %]<input type="password" class="stdedit" name="password" id="password" value="" size="40" />[% END %]
+	[% END; ELSE %]
+		[% WRAPPER setting title="" desc="" %]
+			<input name="logout" id="logout" type="checkbox">
+			<label for="logout">[% "PLUGIN_SPROCKET_SETTINGS_LOGOUT" | string %]  [% prefs.username %]</label>
+		[% END %]
+	[% END %]
+
+	<hr>
+	<h2>[% 'PLUGIN_SPROCKET_SETTINGS_SECTION_BROWSING' | string %]</h2>
+
+	[% WRAPPER setting title="PLUGIN_SPROCKET_SETTINGS_EPISODE_SORT" desc="" %]
+		<select class="stdedit" name="browseEpisodeSort" id="browseEpisodeSort">
+			<option [% prefs.browseEpisodeSort == "3" ? "selected" : "" %] value="3" >[% 'PLUGIN_SPROCKET_SETTINGS_EPISODE_SORT_NEWEST_FIRST' | string %]</option>
+			<option [% prefs.browseEpisodeSort == "2" ? "selected" : "" %] value="2" >[% 'PLUGIN_SPROCKET_SETTINGS_EPISODE_SORT_OLDEST_FIRST' | string %]</option>
+		</select>
+	[% END %]
+
+	<hr>
+	<h2>[% 'PLUGIN_SPROCKET_SETTINGS_SECTION_INTEGRATION' | string %]</h2>
+
+	[% WRAPPER setting title="" desc="PLUGIN_SPROCKET_SETTINGS_PLAYBACK_STATE_INTEGRATION_DESC" %]
+		<input name="integratePlaybackState" id="integratePlaybackState" type="checkbox" [% IF prefs.integratePlaybackState %] checked [% END %]>
+		<label for="integratePlaybackState">[% "PLUGIN_SPROCKET_SETTINGS_PLAYBACK_STATE_INTEGRATION" | string %]</label>
+	[% END %]
+
+	[% WRAPPER setting title="" desc="PLUGIN_SPROCKET_SETTINGS_UP_NEXT_CURRENTLY_PLAYING_INTEGRATION_DESC" %]
+		<input name="integrateUpNextCurrentlyPlaying" id="integrateUpNextCurrentlyPlaying" type="checkbox" [% IF prefs.integrateUpNextCurrentlyPlaying %] checked [% END %]>
+		<label for="integrateUpNextCurrentlyPlaying">[% "PLUGIN_SPROCKET_SETTINGS_UP_NEXT_CURRENTLY_PLAYING_INTEGRATION" | string %]</label>
+	[% END %]
+
+	[% WRAPPER setting title="" desc="PLUGIN_SPROCKET_SETTINGS_UP_NEXT_REMOVE_PLAYED_INTEGRATION_DESC" %]
+		<input name="integrateUpNextRemovePlayed" id="integrateUpNextRemovePlayed" type="checkbox" [% IF prefs.integrateUpNextRemovePlayed %] checked [% END %]>
+		<label for="integrateUpNextRemovePlayed">[% "PLUGIN_SPROCKET_SETTINGS_UP_NEXT_REMOVE_PLAYED_INTEGRATION" | string %]</label>
+	[% END %]
+
+	<hr>
+	<h2>[% 'PLUGIN_SPROCKET_SETTINGS_SECTION_PLAYBACK_TRICKS' | string %]</h2>
+
+	[% WRAPPER setting title="PLUGIN_SPROCKET_SETTINGS_PLAYBACK_SPEED" desc="" %]
+		<select class="stdedit" name="playbackSpeed" id="playbackSpeed">
+			<option [% prefs.playbackSpeed == "0.5" ? "selected" : "" %] value="0.5" >0.5</option>
+			<option [% prefs.playbackSpeed == "0.6" ? "selected" : "" %] value="0.6" >0.6</option>
+			<option [% prefs.playbackSpeed == "0.7" ? "selected" : "" %] value="0.7" >0.7</option>
+			<option [% prefs.playbackSpeed == "0.8" ? "selected" : "" %] value="0.8" >0.8</option>
+			<option [% prefs.playbackSpeed == "0.9" ? "selected" : "" %] value="0.9" >0.9</option>
+			<option [% prefs.playbackSpeed == "1.0" ? "selected" : "" %] value="1.0" >1.0</option>
+			<option [% prefs.playbackSpeed == "1.1" ? "selected" : "" %] value="1.1" >1.1</option>
+			<option [% prefs.playbackSpeed == "1.2" ? "selected" : "" %] value="1.2" >1.2</option>
+			<option [% prefs.playbackSpeed == "1.3" ? "selected" : "" %] value="1.3" >1.3</option>
+			<option [% prefs.playbackSpeed == "1.4" ? "selected" : "" %] value="1.4" >1.4</option>
+			<option [% prefs.playbackSpeed == "1.5" ? "selected" : "" %] value="1.5" >1.5</option>
+			<option [% prefs.playbackSpeed == "1.6" ? "selected" : "" %] value="1.6" >1.6</option>
+			<option [% prefs.playbackSpeed == "1.7" ? "selected" : "" %] value="1.7" >1.7</option>
+			<option [% prefs.playbackSpeed == "1.8" ? "selected" : "" %] value="1.8" >1.8</option>
+			<option [% prefs.playbackSpeed == "1.9" ? "selected" : "" %] value="1.9" >1.9</option>
+			<option [% prefs.playbackSpeed == "2.0" ? "selected" : "" %] value="2.0" >2.0</option>
+			<option [% prefs.playbackSpeed == "2.1" ? "selected" : "" %] value="2.1" >2.1</option>
+			<option [% prefs.playbackSpeed == "2.2" ? "selected" : "" %] value="2.2" >2.2</option>
+			<option [% prefs.playbackSpeed == "2.3" ? "selected" : "" %] value="2.3" >2.3</option>
+			<option [% prefs.playbackSpeed == "2.4" ? "selected" : "" %] value="2.4" >2.4</option>
+			<option [% prefs.playbackSpeed == "2.5" ? "selected" : "" %] value="2.5" >2.5</option>
+		</select>
+	[% END %]
+
+	[% WRAPPER setting title="" desc="PLUGIN_SPROCKET_SETTINGS_SKIP_BUTTONS_DESC" %]
+		<input name="playbackSkipButtons" id="playbackSkipButtons" type="checkbox" [% IF prefs.playbackSkipButtons %] checked [% END %]>
+		<label for="playbackSkipButtons">[% "PLUGIN_SPROCKET_SETTINGS_SKIP_BUTTONS" | string %]</label>
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_SPROCKET_SETTINGS_SKIP_BACKWARDS_SECONDS" desc="PLUGIN_SPROCKET_SETTINGS_SKIP_BACKWARDS_SECONDS_DESC" %]
+		<select class="stdedit" name="" id="playbackSkipBackwardsSeconds">
+			<option [% prefs.playbackSkipBackwardsSeconds == "5" ? "selected" : "" %] value="5" >5</option>
+			<option [% prefs.playbackSkipBackwardsSeconds == "10" ? "selected" : "" %] value="10" >10</option>
+			<option [% prefs.playbackSkipBackwardsSeconds == "15" ? "selected" : "" %] value="15" >15</option>
+			<option [% prefs.playbackSkipBackwardsSeconds == "30" ? "selected" : "" %] value="30" >30</option>
+			<option [% prefs.playbackSkipBackwardsSeconds == "45" ? "selected" : "" %] value="45" >45</option>
+			<option [% prefs.playbackSkipBackwardsSeconds == "60" ? "selected" : "" %] value="60" >60</option>
+		</select>
+	[% END %]
+
+	[% WRAPPER setting title="PLUGIN_SPROCKET_SETTINGS_SKIP_FORWARDS_SECONDS" desc="PLUGIN_SPROCKET_SETTINGS_SKIP_FORWARDS_SECONDS_DESC" %]
+		<select class="stdedit" name="" id="playbackSkipForwardsSeconds">
+			<option [% prefs.playbackSkipForwardsSeconds == "5" ? "selected" : "" %] value="5" >5</option>
+			<option [% prefs.playbackSkipForwardsSeconds == "10" ? "selected" : "" %] value="10" >10</option>
+			<option [% prefs.playbackSkipForwardsSeconds == "15" ? "selected" : "" %] value="15" >15</option>
+			<option [% prefs.playbackSkipForwardsSeconds == "30" ? "selected" : "" %] value="30" >30</option>
+			<option [% prefs.playbackSkipForwardsSeconds == "45" ? "selected" : "" %] value="45" >45</option>
+			<option [% prefs.playbackSkipForwardsSeconds == "60" ? "selected" : "" %] value="60" >60</option>
+		</select>
+	[% END %]
+
+
+[% PROCESS settings/footer.html %]

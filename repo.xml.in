@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extensions>
+  <details><title lang="EN">Sprocket Community Maintenance</title></details>
+  <plugins>
+    <plugin name="Sprocket" version="@VERSION@" minTarget="@MIN_VERSION@" maxTarget="*">
+      <title lang="EN">Sprocket</title>
+      <desc lang="EN">Pocket Casts podcast integration for Lyrion Music Server.</desc>
+      <category>musicservices</category>
+      <changes lang="EN">Restore HTTPS streaming on modern LMS; guard undefined player modes.</changes>
+      <creator>Alex Harper (original author); community maintenance</creator>
+      <link>@PROJECT_URL@</link>
+      <url>@ZIP_URL@</url>
+      <sha>@SHA1@</sha>
+    </plugin>
+  </plugins>
+</extensions>
