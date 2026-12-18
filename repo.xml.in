@@ -6,7 +6,7 @@
       <title lang="EN">Sprocket</title>
       <desc lang="EN">Pocket Casts podcast integration for Lyrion Music Server.</desc>
       <category>musicservices</category>
-      <changes lang="EN">Restore HTTPS streaming on modern LMS; guard undefined player modes.</changes>
+      <changes lang="EN">Prevent status-query failures on missing or expired episode metadata.</changes>
       <creator>Alex Harper (original author); community maintenance</creator>
       <link>@PROJECT_URL@</link>
       <url>@ZIP_URL@</url>

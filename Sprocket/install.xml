@@ -5,7 +5,7 @@
     <name>PLUGIN_SPROCKET</name>
     <description>PLUGIN_SPROCKET_DESC</description>
     <module>Plugins::Sprocket::Plugin</module>
-    <version>0.5.0</version>
+    <version>0.5.1</version>
     <defaultState>enabled</defaultState>
     <icon>plugins/Sprocket/html/images/icon.png</icon>
 	<optionsURL>plugins/Sprocket/settings/basic.html</optionsURL>

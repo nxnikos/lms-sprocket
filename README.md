@@ -1,10 +1,12 @@
 # Sprocket for Lyrion Music Server
 
-**0.5.0 — unofficial community maintenance release (2026-12-15)**
+**0.5.1 — unofficial community maintenance release (2026-12-18)**
 
 Sprocket integrates Pocket Casts with Lyrion Music Server (formerly Logitech Media Server), allowing podcast playback on LMS players with listening progress synchronized to Pocket Casts. Originally written by Alex Harper (2019). This release is based on his version 0.4 and preserves the original license and plugin identity. It is not an official Pocket Casts, Lyrion, or original-author release.
 
 ## What changed
+
+- Prevent LMS status-query exceptions when episode metadata is missing or expired.
 
 - Use LMS's native HTTPS protocol handler instead of the legacy Sprocket wrapper, which can re-enter the constructor when modern LMS invokes `open`.
 - Guard the two trick-play mode comparisons against undefined player modes.

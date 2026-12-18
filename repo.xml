@@ -2,15 +2,15 @@
 <extensions>
   <details><title lang="EN">Sprocket Community Maintenance</title></details>
   <plugins>
-    <plugin name="Sprocket" version="0.5.0" minTarget="9.1.1" maxTarget="*">
+    <plugin name="Sprocket" version="0.5.1" minTarget="9.1.1" maxTarget="*">
       <title lang="EN">Sprocket</title>
       <desc lang="EN">Pocket Casts podcast integration for Lyrion Music Server.</desc>
       <category>musicservices</category>
-      <changes lang="EN">Restore HTTPS streaming on modern LMS; guard undefined player modes.</changes>
+      <changes lang="EN">Prevent status-query failures on missing or expired episode metadata.</changes>
       <creator>Alex Harper (original author); community maintenance</creator>
       <link>https://github.com/nxnikos/lms-sprocket</link>
-      <url>https://github.com/nxnikos/lms-sprocket/releases/download/v0.5.0/Sprocket-0.5.0.zip</url>
-      <sha>09a4d95c87b6faf241961610e6c5709f5863c5cc</sha>
+      <url>https://github.com/nxnikos/lms-sprocket/releases/download/v0.5.1/Sprocket-0.5.1.zip</url>
+      <sha>add748666a3eb2ea466a79e1359af3b63a35d5f0</sha>
     </plugin>
   </plugins>
 </extensions>

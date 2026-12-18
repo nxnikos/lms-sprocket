@@ -22,3 +22,7 @@ User-reported live validation of the patched 0.4 code on 2026-12-15, prior to pa
 Before announcing widely, perform an install or upgrade from the actual published ZIP and check a cold restart. No live LMS instance is available to the packager; runtime results above come from the user's live test session, not a separate automated test run. Archive integrity, manifest, and source identity are verified during packaging.
 
 Unrelated UPnP search SQL and Groups status-query errors were observed in the LMS logs before the patch; this release does not attempt to fix them.
+
+## 0.5.1 validation
+
+The missing-metadata, cache-hit, missing-client and failed-request paths passed isolated mocked Perl tests. The patch was applied locally on LMS 9.1.1. The Captivate streaming cutout and UPnP search issue are outside this fix.

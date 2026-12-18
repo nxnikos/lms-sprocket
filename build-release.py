@@ -32,7 +32,7 @@ def main():
     archive = DIST / f"Sprocket-{version}.zip"
     with zipfile.ZipFile(archive, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for name in sorted(FILES):
-            info = zipfile.ZipInfo(name, date_time=(2026, 12, 15, 0, 0, 0))
+            info = zipfile.ZipInfo(name, date_time=(2026, 12, 18, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             z.writestr(info, (SRC / name).read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)

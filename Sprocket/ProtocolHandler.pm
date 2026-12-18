@@ -308,22 +308,22 @@ sub getMetadataFor {
 	my $uuid = Plugins::Sprocket::URL::EpisodeUUIDFromHandlerURL($url);
 	if (!$uuid) {
 		$log->error("Could not parse private URL: " . $url);
-		return undef();
+		return {};
 	}
 
 	# Episode may already be set on this client.
-	my $episode = $client->pluginData('episode');
+	my $episode = $client ? $client->pluginData('episode') : undef;
 	if (!$episode || ($episode->{'uuid'} ne $uuid)) {
 		# If not on client, service from cache.
 		$episode = Plugins::Sprocket::Cache::GetCachedEpisodeForUUID($uuid);
 		if (!$episode) {
 			Plugins::Sprocket::API::EpisodeFromUUID($uuid, sub {
 				# We don't actually care about the episode here, we're just seeding the cache.
-				if ($client) {
+				if ($client && $_[0]) {
 					Slim::Control::Request::notifyFromArray($client, [ 'newmetadata' ]);
 				}
 			});
-			return undef();
+			return {};
 		}
 	}
 
@@ -335,7 +335,7 @@ sub getMetadataFor {
 	if ($episode->{'podcastTitle'}) {
 		$meta->{album} = $episode->{'podcastTitle'};
 	}
-	my $playbackSpeed = $client->pluginData('playbackSpeed');
+	my $playbackSpeed = $client ? $client->pluginData('playbackSpeed') : undef;
 	if ($episode->{'duration'} && $playbackSpeed) {
 		$meta->{duration} = int($episode->{'duration'} / $playbackSpeed);
 	}

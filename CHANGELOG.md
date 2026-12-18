@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1 — 2026-12-18
+
+- Return an empty metadata hash instead of an undefined value when episode metadata is not yet available, avoiding LMS status-query exceptions.
+- Handle metadata queries without a player object.
+- Notify clients of new metadata only after successful retrieval.
+- No changes to playback, seeking, HTTPS handling or Pocket Casts synchronization.
+
 ## 0.5.0 — 2026-12-15
 
 Unofficial community maintenance release based on 0.4.
